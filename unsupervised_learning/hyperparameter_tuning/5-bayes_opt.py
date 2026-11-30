@@ -1,33 +1,8 @@
 #!/usr/bin/env python3
 """Bayesian Optimization."""
 import numpy as np
+from scipy.stats import norm
 GP = __import__('2-gp').GaussianProcess
-
-
-def _erf(x):
-    """Approximates the error function (Abramowitz & Stegun 7.1.26)."""
-    a1 = 0.254829592
-    a2 = -0.284496736
-    a3 = 1.421413741
-    a4 = -1.453152027
-    a5 = 1.061405429
-    p = 0.3275911
-    sign = np.sign(x)
-    x = np.abs(x)
-    t = 1.0 / (1.0 + p * x)
-    y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * \
-        t * np.exp(-x * x)
-    return sign * y
-
-
-def _norm_cdf(x):
-    """Standard normal cumulative distribution function."""
-    return 0.5 * (1.0 + _erf(x / np.sqrt(2)))
-
-
-def _norm_pdf(x):
-    """Standard normal probability density function."""
-    return np.exp(-0.5 * x ** 2) / np.sqrt(2 * np.pi)
 
 
 class BayesianOptimization:
@@ -62,7 +37,7 @@ class BayesianOptimization:
 
         with np.errstate(divide='ignore'):
             Z = np.where(sigma != 0, imp / sigma, 0)
-            EI = imp * _norm_cdf(Z) + sigma * _norm_pdf(Z)
+            EI = imp * norm.cdf(Z) + sigma * norm.pdf(Z)
             EI[sigma == 0.0] = 0.0
 
         X_next = self.X_s[np.argmax(EI)]
