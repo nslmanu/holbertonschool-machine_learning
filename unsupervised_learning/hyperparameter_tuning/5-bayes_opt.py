@@ -65,7 +65,7 @@ class BayesianOptimization:
         X_all = []
         for _ in range(iterations):
             X_next, _ = self.acquisition()
-            if X_next in X_all:
+            if any(np.array_equal(X_next, x) for x in X_all):
                 break
             Y_next = self.f(X_next)
             self.gp.update(X_next, Y_next)
