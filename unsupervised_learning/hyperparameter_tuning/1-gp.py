@@ -31,8 +31,8 @@ class GaussianProcess:
         Returns:
             numpy.ndarray of shape (m, n): the covariance kernel matrix.
         """
-        sqdist = (np.sum(X1 ** 2, 1).reshape(-1, 1) +
-                  np.sum(X2 ** 2, 1) - 2 * np.dot(X1, X2.T))
+        sum_sq = np.sum(X1 ** 2, 1).reshape(-1, 1) + np.sum(X2 ** 2, 1)
+        sqdist = sum_sq - 2 * np.dot(X1, X2.T)
         return self.sigma_f ** 2 * np.exp(-0.5 / self.l ** 2 * sqdist)
 
     def predict(self, X_s):

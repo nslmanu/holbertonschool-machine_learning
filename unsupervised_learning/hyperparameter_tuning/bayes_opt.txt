@@ -1,0 +1,47 @@
+Bayesian optimization report
+============================
+Model: sklearn.neural_network.MLPClassifier on digits data
+Metric optimized: validation accuracy (objective = -accuracy)
+Requested iterations: 30
+Evaluations performed: 30
+Best validation accuracy: 0.9805
+Held-out test accuracy: 0.9694
+Best checkpoint: checkpoints/mlp_h96_lr0.00101_alpha0.0001481_batch16_beta10.865_val0.10.joblib
+Best hyperparameters:
+  hidden_units: 96
+  learning_rate_init: 0.0010139094067940758
+  alpha: 0.0001480839838666604
+  batch_size: 16
+  beta_1: 0.8651295242538142
+  validation_fraction: 0.1
+Convergence (evaluation, best validation accuracy):
+  1, 0.9777
+  2, 0.9777
+  3, 0.9777
+  4, 0.9777
+  5, 0.9777
+  6, 0.9777
+  7, 0.9777
+  8, 0.9777
+  9, 0.9777
+  10, 0.9777
+  11, 0.9805
+  12, 0.9805
+  13, 0.9805
+  14, 0.9805
+  15, 0.9805
+  16, 0.9805
+  17, 0.9805
+  18, 0.9805
+  19, 0.9805
+  20, 0.9805
+  21, 0.9805
+  22, 0.9805
+  23, 0.9805
+  24, 0.9805
+  25, 0.9805
+  26, 0.9805
+  27, 0.9805
+  28, 0.9805
+  29, 0.9805
+  30, 0.9805
