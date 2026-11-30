@@ -1,8 +1,33 @@
 #!/usr/bin/env python3
 """Bayesian Optimization."""
 import numpy as np
-from scipy.stats import norm
 GP = __import__('2-gp').GaussianProcess
+
+
+def _erf(x):
+    """Approximates the error function (Abramowitz & Stegun 7.1.26)."""
+    a1 = 0.254829592
+    a2 = -0.284496736
+    a3 = 1.421413741
+    a4 = -1.453152027
+    a5 = 1.061405429
+    p = 0.3275911
+    sign = np.sign(x)
+    x = np.abs(x)
+    t = 1.0 / (1.0 + p * x)
+    y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * \
+        t * np.exp(-x * x)
+    return sign * y
+
+
+def _norm_cdf(x):
+    """Standard normal cumulative distribution function."""
+    return 0.5 * (1.0 + _erf(x / np.sqrt(2)))
+
+
+def _norm_pdf(x):
+    """Standard normal probability density function."""
+    return np.exp(-0.5 * x ** 2) / np.sqrt(2 * np.pi)
 
 
 class BayesianOptimization:
@@ -10,19 +35,7 @@ class BayesianOptimization:
 
     def __init__(self, f, X_init, Y_init, bounds, ac_samples, l=1,
                  sigma_f=1, xsi=0.01, minimize=True):
-        """Class constructor.
-
-        Args:
-            f: the black-box function to be optimized.
-            X_init (numpy.ndarray): shape (t, 1), inputs already sampled.
-            Y_init (numpy.ndarray): shape (t, 1), outputs of f(X_init).
-            bounds (tuple): (min, max) of the space to look for the optimum.
-            ac_samples (int): number of samples for acquisition.
-            l (float): length parameter for the kernel.
-            sigma_f (float): standard deviation of the output of f.
-            xsi (float): exploration-exploitation factor for acquisition.
-            minimize (bool): True to minimize, False to maximize.
-        """
+        """Class constructor."""
         self.f = f
         self.gp = GP(X_init, Y_init, l, sigma_f)
         self.X_s = np.linspace(bounds[0], bounds[1],
@@ -47,7 +60,7 @@ class BayesianOptimization:
 
         with np.errstate(divide='ignore'):
             Z = np.where(sigma != 0, imp / sigma, 0)
-            EI = imp * norm.cdf(Z) + sigma * norm.pdf(Z)
+            EI = imp * _norm_cdf(Z) + sigma * _norm_pdf(Z)
             EI[sigma == 0.0] = 0.0
 
         X_next = self.X_s[np.argmax(EI)]
