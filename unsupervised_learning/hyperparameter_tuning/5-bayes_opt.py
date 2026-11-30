@@ -50,6 +50,8 @@ class BayesianOptimization:
             tuple: (X_next, EI) where X_next has shape (1,) and EI shape (s,).
         """
         mu, sigma = self.gp.predict(self.X_s)
+        mu = mu.reshape(-1)
+        sigma = sigma.reshape(-1)
 
         if self.minimize:
             sample_opt = np.min(self.gp.Y)
