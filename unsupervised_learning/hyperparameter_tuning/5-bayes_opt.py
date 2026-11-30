@@ -61,6 +61,7 @@ class BayesianOptimization:
             self.gp.update(X_next, Y_next)
             X_all.append(X_next)
 
+        self.gp.X = self.gp.X[:-1]
         if self.minimize:
             index = np.argmin(self.gp.Y)
         else:
